@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Product Detail - Ocean Mart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+          --primary: #000;
+          --accent: #007FFF;
+          --muted: #888;
+          --brand: #ffd700;
+          --page-bg: #eaeaea;
+          --radius: 1.5rem;
+          --shadow: 0 8px 32px rgba(0,0,0,0.13);
+        }
+        body {
+          margin: 0;
+          font-family: 'Poppins', 'Inter', Arial, sans-serif;
+          background: var(--page-bg);
+          color: var(--primary);
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          padding: 0;
+        }
+        .header {
+          border-bottom: none;
+          background: #000 !important;
+          padding: 0.5rem 0;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.50);
+          -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+          position: sticky;
+          top: 0;
+          z-index: 100;
+        }
+        .header .container-fluid {
+          justify-content: flex-start;
+          display: flex;
+          align-items: center;
+          gap: 0;
+          padding-left: 2vw;
+          padding-right: 2vw;
+        }
+        .navbar-brand {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          text-decoration: none;
+          color: #eaeaea !important;
+          text-transform: uppercase;
+          font-weight: 800;
+          font-size: 2rem;
+          letter-spacing: 1px;
+          column-gap: .5rem;
+          line-height: 1;
+        }
+        .brand-logo {
+          height: 72px;
+          width: auto;
+          display: block;
+        }
+        .brand-text {
+          color: #eaeaea !important;
+          font-size: 2.6rem;
+          letter-spacing: 1px;
+          font-weight: 800;
+          display: inline-block;
+        }
+        nav {
+          margin-left: 0;
+          margin-right: 0;
+        }
+        nav ul.nav {
+          display: flex;
+          gap: 0.5rem;
+          align-items: center;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+        nav .nav-link {
+          color: #eaeaea !important;
+          font-weight: 500;
+          text-transform: uppercase;
+          letter-spacing: .6px;
+          font-size: 1.2rem;
+          padding: 0.4rem 1.5rem;
+          border-radius: 0.7rem;
+          transition: background 0.2s, color 0.2s;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+        }
+        nav .nav-link.active,
+        nav .nav-link:hover {
+          color: #ffd700 !important;
+          text-decoration: none;
+        }
+        .icon-bar {
+          margin-left: auto;
+          display: flex;
+          align-items: center;
+          gap: 2rem;
+          position: relative;
+        }
+        .icon-btn {
+          background: none;
+          border: none;
+          color: #eaeaea;
+          font-size: 2.3rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          padding: 0;
+          transition: color 0.2s;
+        }
+        .icon-btn:hover {
+          color: #ffd700;
+        }
+        @media (max-width: 992px) {
+          .header .icon-bar .icon-btn { color: #000; }
+          .header .icon-bar { gap: 1.2rem; }
+          .brand-logo { height: 32px; }
+          .navbar-brand { font-size: 1.5rem; }
+          .brand-text { font-size: 2rem; }
+          .header .container-fluid { padding-left: 2vw; }
+        }
+        @media (max-width: 576px) {
+          .brand-logo { height: 24px; }
+          .brand-text { font-size: 1.3rem; }
+        }
+        .detail-main-container {
+          width: 100vw;
+          max-width: 100vw;
+          margin: 0 auto;
+          padding: 0;
+          min-height: calc(100vh - 120px);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          margin-bottom: 0;
+        }
+        .detail-title {
+          color: #000;
+          font-size: 2.8rem;
+          font-weight: 900;
+          margin-bottom: 2.5rem;
+          text-align: center;
+          letter-spacing: 1px;
+          margin-top: 2.5rem;
+        }
+        .detail-box {
+          background: #fff;
+          border-radius: 1.5rem;
+          box-shadow: var(--shadow);
+          padding: 0;
+          margin: 0 auto 2.5rem auto;
+          width: 100vw;
+          max-width: 100vw;
+          color: #222;
+          font-size: 1.45rem;
+          font-weight: 500;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          box-sizing: border-box;
+        }
+        .img-wrap {
+          width: 100vw;
+          max-width: 100vw;
+          aspect-ratio: 21/7; /* ubah aspect ratio agar gambar lebih tinggi */
+          background: #f7f7f7;
+          border-radius: 1.5rem 1.5rem 0 0;
+          overflow: hidden;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-bottom: 2.5px solid var(--brand);
+          margin-bottom: 2.5rem;
+          box-shadow: 0 6px 24px rgba(0,0,0,0.13);
+          position: relative;
+        }
+        .img-wrap img {
+          width: 100vw;
+          max-width: 100vw;
+          height: 750px;
+          object-fit: cover;
+          display: block;
+          border-radius: 1.5rem 1.5rem 0 0;
+          border: none;
+        }
+        .title {
+          font-size: 2.8rem;
+          font-weight: 900;
+          margin-bottom: 1.2rem;
+          color: #000;
+          letter-spacing: 1px;
+          text-shadow: none;
+          text-align: left;
+          width: 100%;
+          padding-left: 6vw;
+          padding-right: 6vw;
+        }
+        .price-row {
+          display: flex;
+          align-items: center;
+          gap: 1.5rem;
+          margin-bottom: 1.2rem;
+          width: 100%;
+          padding-left: 6vw;
+          padding-right: 6vw;
+        }
+        .price {
+          font-size: 2.2rem;
+          font-weight: 800;
+          color: var(--accent);
+          background: #fff;
+          padding: 0.4rem 2rem;
+          border-radius: 0.9rem;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+          border: 2.5px solid var(--accent);
+          margin-left: 0;
+        }
+        .rating-row {
+          display: flex;
+          align-items: center;
+          gap: 1.2rem;
+          margin-bottom: 1.2rem;
+          font-size: 1.45rem;
+          color: #222;
+          width: 100%;
+          padding-left: 6vw;
+          padding-right: 6vw;
+        }
+        .stars {
+          display: inline-flex;
+          gap: 4px;
+          align-items: center;
+        }
+        .star {
+          width: 32px;
+          height: 32px;
+          display: inline-block;
+          background: #e0e0e0;
+          mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="black" d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.788 1.402 8.174L12 18.896l-7.336 3.976 1.402-8.174L.132 9.21l8.2-1.192z"/></svg>') center / contain no-repeat;
+          border-radius: 2px;
+        }
+        .star.filled { background: #ffd700; }
+        .rating-score {
+          font-weight: 700;
+          color: var(--accent);
+          margin-left: 0.2rem;
+          font-size: 1.45rem;
+        }
+        .review-count {
+          color: var(--muted);
+          font-size: 1.15rem;
+          margin-left: 0.7rem;
+        }
+        .shop-row {
+          background: #222;
+          border-radius: 1.2rem;
+          padding: 1.2rem 6vw;
+          display: flex;
+          align-items: center;
+          gap: 1.2rem;
+          margin-bottom: 0.5rem;
+          color: #fff;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+          width: 100vw;
+          max-width: 100vw;
+          font-size: 1.35rem;
+          box-sizing: border-box;
+        }
+        .shop-logo {
+          width: 56px;
+          height: 56px;
+          border-radius: 12px;
+          background: linear-gradient(90deg,#eef3ff,#fff6f2);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 700;
+          color: var(--accent);
+          font-size: 1.5rem;
+          border: 2px solid var(--accent);
+          background: #fff;
+        }
+        .shop-meta {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+        .shop-meta .name { font-weight: 700; color: var(--brand); font-size: 1.25rem; }
+        .shop-meta .sub { color: #eee; font-size: 1.08rem; }
+        .divider {
+          width: 100vw;
+          max-width: 100vw;
+          height: 1.5px;
+          background: #eee;
+          margin: 0.5rem 0 2rem 0;
+          border: none;
+        }
+        .desc-row {
+          margin-top: 0;
+          font-size: 1.45rem;
+          color: #222;
+          line-height: 1.85;
+          margin-bottom: 2rem;
+          background: none;
+          border-radius: 0;
+          padding: 0 6vw;
+          box-shadow: none;
+          border-left: none;
+          width: 100vw;
+          max-width: 100vw;
+          box-sizing: border-box;
+        }
+        .actions {
+          margin-top: 2rem;
+          display: flex;
+          gap: 2rem;
+          align-items: center;
+          width: 100vw;
+          max-width: 100vw;
+          justify-content: flex-start;
+          padding-left: 6vw;
+          padding-bottom: 2rem;
+          box-sizing: border-box;
+        }
+        .btn {
+          padding: 1rem 3rem;
+          border-radius: 1rem;
+          font-weight: 700;
+          border: none;
+          cursor: pointer;
+          font-size: 1.45rem;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+          transition: background 0.2s, color 0.2s;
+        }
+        .btn.buy {
+          background: #000;
+          color: #ffffff;
+          border: 2.5px solid #ffffff;
+        }
+        .btn.buy:hover { background: #222; color: #fff; }
+        .btn.cart {
+          background: #fff;
+          color: #000;
+          border: 2.5px solid #000;
+        }
+        .btn.cart:hover { background: #eee; }
+        .footer {
+          background-color: #000 !important;
+          color: #eaeaea !important;
+          padding: 2rem 0 1rem 0;
+          margin-top: 0;
+          width: 100vw;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          position: relative;
+          text-align: center;
+          font-size: 1.5rem;
+          font-weight: 500;
+        }
+        @media (max-width: 991px) {
+          .detail-title { font-size: 2rem; }
+          .detail-box { padding: 0; }
+          .img-wrap img { height: 180px; }
+          .img-wrap { margin-bottom: 1rem; }
+          .title { font-size: 1.5rem; padding-left: 3vw; padding-right: 3vw; }
+          .price { font-size: 1.2rem; }
+          .btn { font-size: 1rem; padding: 0.7rem 1.2rem; }
+          .desc-row { font-size: 1.1rem; padding: 0 3vw; }
+          .shop-row { font-size: 1.1rem; padding: 0.7rem 3vw; }
+          .shop-logo { width: 40px; height: 40px; font-size: 1rem; }
+          .actions { padding-left: 3vw; }
+        }
+        @media (max-width: 700px) {
+          .detail-title { font-size: 1.3rem; }
+          .detail-box { padding: 0; }
+          .img-wrap img { height: 110px; }
+          .title { font-size: 1.1rem; padding-left: 1vw; padding-right: 1vw; }
+          .price { font-size: 1rem; }
+          .btn { font-size: 0.95rem; padding: 0.6rem 1rem; }
+          .desc-row { font-size: 0.95rem; padding: 0 1vw; }
+          .shop-row { font-size: 0.95rem; padding: 0.5rem 1vw; }
+          .shop-logo { width: 32px; height: 32px; font-size: 0.9rem; }
+          .actions { padding-left: 1vw; }
+        }
+      </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container-fluid d-flex flex-wrap align-items-center" style="padding-left:2vw;padding-right:2vw;gap:0;">
+            <a class="navbar-brand" href="home.html">
+                <img src="Image/Ocean.png" alt="" class="brand-logo">
+                <span class="brand-text">OCEAN MART</span>
+            </a>
+            <nav>
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="myorder.html">My Order</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutus.html">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="icon-bar ms-auto">
+                <a class="icon-btn" href="wishlist.html" title="Wishlist" aria-label="Wishlist"><i class="bi bi-heart"></i></a>
+                <a class="icon-btn" href="keranjang.html" title="Keranjang" aria-label="Keranjang"><i class="bi bi-cart"></i></a>
+                <a class="icon-btn" href="profile.html" title="Profil" aria-label="Profil"><i class="bi bi-person-circle"></i></a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="detail-main-container py-5">
+            <div class="d-flex align-items-center justify-content-between mb-4" style="background:#000;border-radius:1rem;padding:1.2rem 2vw;box-shadow:0 2px 8px rgba(0,0,0,0.10);width:100vw;max-width:100vw;">
+                <a href="home.html" style="color:#ffffff;text-decoration:none;display:flex;align-items:center;">
+                    <i class="bi bi-arrow-left-circle" style="font-size:2.5rem;"></i>
+                </a>
+                <div style="flex:1;text-align:center;">
+                    <span class="detail-title" style="color:#fff;font-size:2.5rem;font-weight:900;letter-spacing:1px;margin:0;">Product Detail</span>
+                </div>
+                <div style="width:2.5rem;"></div>
+            </div>
+            <div class="detail-box">
+                <div class="img-wrap" style="position:relative;">
+                    <img id="mainImg" src="Image/product1.jpg" alt="Product image">
+                    <button id="detailWishlistBtn" style="position:absolute;top:18px;right:18px;background:#fff;border:none;border-radius:50%;padding:12px 14px;cursor:pointer;font-size:1.7rem;z-index:2;">
+                        <i class="bi bi-heart"></i>
+                    </button>
+                </div>
+                <div class="title" id="title">Fresh Whole Salmon (1 kg pack)</div>
+                <div class="price-row">
+                    <span class="price" id="price">$16.80</span>
+                </div>
+                <div class="rating-row">
+                    <span class="stars" id="stars">
+                        <span class="star filled"></span>
+                        <span class="star filled"></span>
+                        <span class="star filled"></span>
+                        <span class="star filled"></span>
+                        <span class="star filled"></span>
+                    </span>
+                    <span class="rating-score" id="ratingScore">4.9</span>
+                    <span class="review-count" id="reviewCount">12 sold · 8 reviews</span>
+                </div>
+                <div class="shop-row">
+                    <div class="shop-logo">OM</div>
+                    <div class="shop-meta">
+                        <div class="name">Ocean Mart Official</div>
+                        <div class="sub">Surabaya · 99% reply · Trusted Seller</div>
+                    </div>
+                </div>
+                <hr class="divider">
+                <div class="desc-row" id="description">
+                    <strong>Description</strong><br>
+                    Our premium salmon is sourced directly from trusted local fishermen, ensuring every fish is handled with care and delivered at peak freshness. Rich in Omega-3, this salmon is ideal for grilling, baking, or making sushi at home. Enjoy the natural taste and texture, with every order packed in eco-friendly, temperature-controlled packaging. Ocean Mart guarantees quality and satisfaction for every seafood lover.<br><br>
+                    <span id="extraDesc" style="display:block;"></span>
+                </div>
+                <div class="actions">
+                    <button class="btn buy" id="buyBtn">Buy Now</button>
+                    <button class="btn cart" id="cartBtn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="modal fade" id="buyNowModal" tabindex="-1" aria-labelledby="buyNowModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius:1rem;">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="buyNowModalLabel">Order Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="buyNowProductName" style="font-weight:600;font-size:1.15rem;margin-bottom:1rem;"></div>
+                    <label for="buyNowQty" style="font-weight:500;">Quantity:</label>
+                    <input type="number" id="buyNowQty" min="1" value="1" style="width:80px;margin-left:1rem;border-radius:8px;border:1px solid #ccc;padding:4px 8px;">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-dark" id="buyNowConfirmBtn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="addToCartModal" tabindex="-1" aria-labelledby="addToCartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius:1rem;">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addToCartModalLabel">Add to Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="addToCartProductName" style="font-weight:600;font-size:1.15rem;margin-bottom:1rem;"></div>
+                    <label for="addToCartQty" style="font-weight:500;">Quantity:</label>
+                    <input type="number" id="addToCartQty" min="1" value="1" style="width:80px;margin-left:1rem;border-radius:8px;border:1px solid #ccc;padding:4px 8px;">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-dark" id="addToCartConfirmBtn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="container-fluid text-center">
+            <div style="margin-top:1rem;">
+                © 2025 Ocean Mart. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Ambil data produk dari localStorage dan tampilkan
+        document.addEventListener('DOMContentLoaded', function() {
+          let prod = null;
+          try { prod = JSON.parse(localStorage.getItem('selectedProduct') || 'null'); } catch {}
+          if (prod) {
+            document.getElementById('mainImg').src = prod.img || 'Image/product1.jpg';
+            document.getElementById('title').textContent = prod.name || '';
+            document.getElementById('price').textContent = prod.price || '';
+            document.getElementById('ratingScore').textContent = prod.reviewscore || '';
+            document.getElementById('reviewCount').textContent = prod.reviewcount || '';
+            // Deskripsi lebih panjang dan detail
+            let extraDesc = '';
+            switch (prod.name) {
+              case "Fresh Whole Salmon (1 kg pack)":
+                extraDesc = "Our salmon is responsibly harvested from pristine waters, ensuring every fillet is packed with flavor and nutrients. Perfect for family meals, celebrations, or healthy diets, this salmon is versatile for grilling, roasting, or sushi. Each order is vacuum-sealed for freshness and delivered with care. Experience the difference of Ocean Mart's commitment to quality and sustainability.";
+                break;
+              case "Raw Tiger Prawns (Large Size, 1 kg)":
+                extraDesc = "Tiger prawns are known for their sweet, succulent meat and impressive size. Sourced from sustainable farms, these prawns are perfect for barbecues, stir-fries, or classic prawn cocktails. Their firm texture makes them ideal for a variety of dishes, and their natural sweetness shines through in every bite. Enjoy restaurant-quality seafood at home with Ocean Mart.";
+                break;
+              case "Raw Bluefin Tuna (500g)":
+                extraDesc = "Bluefin tuna is prized for its rich, buttery flavor and deep red color. Sashimi-grade and expertly handled, our tuna is perfect for sushi, poke bowls, or seared steaks. Packed with protein and Omega-3, it's a favorite among chefs and seafood lovers. Each piece is carefully selected and delivered to preserve its premium quality.";
+                break;
+              case "Fresh Crab (Medium Size, 1 pc)":
+                extraDesc = "Our crabs are wild-caught and delivered live for maximum freshness. The tender, sweet meat is perfect for steaming, boiling, or making crab cakes. Rich in minerals and low in fat, crab is a healthy choice for any meal. Ocean Mart ensures every crab is handled with care and delivered in optimal condition.";
+                break;
+              case "Raw Squid (Whole, 1 kg)":
+                extraDesc = "Fresh squid is a versatile seafood, ideal for grilling, frying, or adding to pasta and salads. Our squid is cleaned and packed to preserve its delicate flavor and texture. High in protein and low in calories, it's a great choice for healthy, delicious meals. Enjoy the authentic taste of the ocean with every bite.";
+                break;
+              case "Fresh Sea Bass (Whole, 1 pc)":
+                extraDesc = "Sea bass is a mild, flaky fish perfect for baking, steaming, or pan-searing. Sourced from clean waters, our sea bass is delivered whole for maximum freshness. Its subtle flavor pairs well with herbs and citrus, making it a favorite for gourmet dishes. Ocean Mart guarantees freshness and quality in every order.";
+                break;
+              case "Raw Scallops (Shell On, 500g)":
+                extraDesc = "Our scallops are harvested fresh and delivered in their shells to preserve their natural sweetness. Ideal for grilling, baking, or serving raw as sashimi, scallops are a delicacy enjoyed worldwide. Rich in protein and minerals, they offer a luxurious seafood experience at home.";
+                break;
+              case "Fresh Mackerel (2 pcs pack)":
+                extraDesc = "Mackerel is a flavorful, oily fish packed with Omega-3 and essential nutrients. Perfect for grilling, smoking, or pan-frying, our mackerel is caught fresh and delivered on ice. Its bold taste makes it a favorite in Mediterranean and Asian cuisines. Enjoy the health benefits and robust flavor of Ocean Mart mackerel.";
+                break;
+              case "Raw Clams (Live, 1 kg)":
+                extraDesc = "Our live clams are harvested daily and delivered fresh to ensure the best quality. Perfect for steaming, pasta dishes, or classic clam chowder. Each clam is carefully selected and cleaned before packaging. Enjoy the sweet, briny taste of fresh clams from Ocean Mart.";
+                break;
+              case "Fresh Sardines (6 pcs pack)":
+                extraDesc = "Sardines are small, oily fish packed with Omega-3 and essential nutrients. Perfect for grilling, frying, or adding to salads, sardines offer a rich, savory flavor. Their small size makes them easy to prepare and enjoy. Ocean Mart delivers sardines fresh and ready to cook.";
+                break;
+              case "Raw Swordfish (2 slices, 500g)":
+                extraDesc = "Swordfish is a meaty, firm fish ideal for grilling or pan-searing. Its mild flavor and dense texture make it a favorite for steaks and kebabs. Rich in protein and low in fat, swordfish is a healthy, delicious choice. Ocean Mart selects only the best cuts for delivery to your door.";
+                break;
+              default:
+                extraDesc = "Enjoy premium seafood from Ocean Mart, delivered fresh and ready to cook. Our commitment to quality and sustainability ensures every product meets the highest standards.";
+            }
+            document.getElementById('description').innerHTML =
+              '<strong>Description</strong><br>' +
+              (prod.desc || '') +
+              '<br><br>' +
+              'Our premium seafood is sourced directly from trusted local fishermen, ensuring every product is handled with care and delivered at peak freshness. Rich in nutrients, ideal for grilling, baking, or making sushi at home. Enjoy the natural taste and texture, with every order packed in eco-friendly, temperature-controlled packaging. Ocean Mart guarantees quality and satisfaction for every seafood lover.<br><br>' +
+              `<span id="extraDesc">${extraDesc}</span>`;
+            // Set stars rating
+            let r = parseFloat(prod.reviewscore) || 5;
+            const stars = document.querySelectorAll('.stars .star');
+            const full = Math.round(r);
+            stars.forEach((s,i)=> s.classList.toggle('filled', i < full));
+            document.getElementById('stars').setAttribute('aria-label', r + ' out of 5 stars');
+          }
+        });
+
+        let selectedProductObj = null;
+
+        document.getElementById('buyBtn').onclick = function() {
+          // Ambil info produk
+          const prod = {
+            name: document.getElementById('title').textContent,
+            price: document.getElementById('price').textContent,
+            img: document.getElementById('mainImg').src
+          };
+          selectedProductObj = prod;
+          document.getElementById('buyNowProductName').textContent = prod.name;
+          document.getElementById('buyNowQty').value = 1;
+          const modal = new bootstrap.Modal(document.getElementById('buyNowModal'));
+          modal.show();
+        };
+
+        document.getElementById('buyNowConfirmBtn').onclick = function() {
+          const qty = parseInt(document.getElementById('buyNowQty').value) || 1;
+          const checkedOrder = [{
+            ...selectedProductObj,
+            qty
+          }];
+          localStorage.setItem('checkedOrder', JSON.stringify(checkedOrder));
+          localStorage.setItem('orderSource', 'home');
+          bootstrap.Modal.getInstance(document.getElementById('buyNowModal')).hide();
+          window.location.href = 'order.html';
+        };
+
+        document.getElementById('cartBtn').onclick = function() {
+          // Ambil info produk
+          const prod = {
+            name: document.getElementById('title').textContent,
+            price: document.getElementById('price').textContent,
+            img: document.getElementById('mainImg').src
+          };
+          selectedProductObj = prod;
+          document.getElementById('addToCartProductName').textContent = prod.name;
+          document.getElementById('addToCartQty').value = 1;
+          const modal = new bootstrap.Modal(document.getElementById('addToCartModal'));
+          modal.show();
+        };
+
+        document.getElementById('addToCartConfirmBtn').onclick = function() {
+          const qty = parseInt(document.getElementById('addToCartQty').value) || 1;
+          let cart = [];
+          try { cart = JSON.parse(localStorage.getItem('cart') || '[]'); } catch {}
+          const idx = cart.findIndex(p => p.name === selectedProductObj.name);
+          if (idx !== -1) {
+            cart[idx].qty = (cart[idx].qty || 1) + qty;
+          } else {
+            cart.push({ ...selectedProductObj, qty });
+          }
+          localStorage.setItem('cart', JSON.stringify(cart));
+          bootstrap.Modal.getInstance(document.getElementById('addToCartModal')).hide();
+          alert('Product added to cart!');
+        };
+
+        // Wishlist logic: update both detailWishlist and wishlist
+        function updateDetailWishlistBtn() {
+          let wishlist = [];
+          try { wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]'); } catch {}
+          const prodName = document.getElementById('title').textContent;
+          const btn = document.getElementById('detailWishlistBtn');
+          if (wishlist.some(p => p.name === prodName)) {
+            btn.classList.add('active');
+            btn.innerHTML = '<i class="bi bi-heart-fill" style="color:#000;"></i>';
+          } else {
+            btn.classList.remove('active');
+            btn.innerHTML = '<i class="bi bi-heart"></i>';
+          }
+        }
+
+        document.getElementById('detailWishlistBtn').onclick = function() {
+          let wishlist = [];
+          try { wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]'); } catch {}
+          const prod = {
+            name: document.getElementById('title').textContent,
+            price: document.getElementById('price').textContent,
+            img: document.getElementById('mainImg').src
+          };
+          const idx = wishlist.findIndex(p => p.name === prod.name);
+          if (idx === -1) {
+            wishlist.push(prod);
+            this.classList.add('active');
+            this.innerHTML = '<i class="bi bi-heart-fill" style="color:#000;"></i>';
+          } else {
+            wishlist.splice(idx, 1);
+            this.classList.remove('active');
+            this.innerHTML = '<i class="bi bi-heart"></i>';
+          }
+          localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+          updateDetailWishlistBtn();
+        });
+    </script>
+</body>
+</html>
